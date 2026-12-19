@@ -5,9 +5,9 @@
 
 # Generator for aesthetic "Victory Boogie Woogie" diamonds
 
-Generator for images in the style of <a href="https://fr.wikipedia.org/wiki/Piet_Mondrian">Piet Mondrian</a>'s <a href="https://en.wikipedia.org/wiki/Victory_Boogie_Woogie">*Victory Boogie Woogie*</a>, with optional video recording of the painting process and an in-depth analysis of Mondrian's work (see below).
+Generator for images in the style of Piet Mondrian's *Victory Boogie Woogie*, with optional video recording of the painting process and an in-depth analysis of Mondrian's work (see below).
 
-It is derived from the Processing script by L.M.G. Feijs for the "Elegante Algoritme" competition of SETUP Utrecht. The code was modified from Processing 2 to run in <a href="https://processing.org/">Processing 4</a>, and a few changes were made to get more appealing diamonds (much less big grey and yellow patches), video recording of the painting process, and provisions for batch were added.
+It is derived from the Processing script by L.M.G. Feijs for the "Elegante Algoritme" competition of SETUP Utrecht. The code was modified from Processing 2 to run in Processing 4, and a few changes were made to get more appealing diamonds (much less big grey and yellow patches).
 
 There are two versions of the generator in this repository:
 
@@ -39,15 +39,7 @@ $ seq 1 n | parallel -j 3 \
   'xvfb-run -a nice -n 19 timeout 120 processing cli --sketch="$PWD/VBWzeroDotEighteen" --run'
 ```
 
-`parallel -j 3` ([GNU parallel](https://www.gnu.org/software/parallel/)) runs three sketches at the same time. (Three seems to be a 'comfortable' value for a typical 2025 laptop, like e.g., oʌouǝl L13 gen5 135u, where the Processing batch with "parallel -j 3" produces about 9 canvases per minute.) 
-
-On Arch Linux the tools used above come from these packages:
-
-$ sudo pacman -S parallel xorg-server-xvfb poppler python-pymupdf
-
-On other systems use the equivalent packages of your distribution (for PyMuPDF `pip install pymupdf` also works).
-
-`timeout 120` kills a run that takes longer than two minutes, so raise it on a slow machine.
+`parallel -j 3` ([GNU parallel](https://www.gnu.org/software/parallel/)) runs three sketches at the same time. (Three seems to be a 'comfortable' value for a typical 2025 laptop, like e.g., oʌouǝl L13 gen5 135u.) `timeout 120` kills a run that takes longer than two minutes, so raise it on a slow machine.
 
 `xvfb-run` (exists only on Linux, package `xvfb`) gives the sketch a virtual display—a separate, invisible screen—so Processing can create and draw in its window without opening it on your desktop. It won’t automatically appear in your normal window list. `nice -n 19` means assign lowest priority for the job.
 
@@ -57,7 +49,7 @@ With `batch = false` (the default) the sketch behaves as described above: fixed 
 
 ## Tools for the Processing PDFs
 
-Both scripts need [PyMuPDF](https://pymupdf.readthedocs.io/). The PNG step of `make-triptych.py` also needs `pdftoppm` from [Poppler](https://poppler.freedesktop.org/).
+Both scripts need [PyMuPDF](https://pymupdf.readthedocs.io/) (`pip install pymupdf`).
 
 `box-pdf.py` draws boxes around all (visible and occult) elements of an MVBW PDF, including those that stick out of the diamond:
 
@@ -75,17 +67,6 @@ $ python3 make-triptych.py 24031979-boxed 1393450531-boxed 1842094276-boxed
 ```
 
 The second line uses the boxed PDFs made by `box-pdf.py`. The result is `victory-triptych-<seed1>-<seed2>-<seed3>-90x30.pdf` plus a 300 dpi PNG of it (this needs `pdftoppm` from [Poppler](https://poppler.freedesktop.org/); it adds `-1` to the file name).
-
----
-
-## Canvas gallery
-
-`canvas-gallery.php` shows up to 1000 random canvases from a folder named `canvas` next to it
-(files named `canvas<seed>.png` or `canvas<seed>-1.png`). On click it enlarges a thumbnail in a pop-up window which closes after 3s or with <esc> or click in pop-up. To run it locally use:
-
-$ php -S localhost:8000
-
-and open http://localhost:8000/canvas-gallery.php (or upload to your webhosting.) Reload for a new random selection.
 
 ---
 
