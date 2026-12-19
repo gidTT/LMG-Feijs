@@ -78,6 +78,17 @@ The second line uses the boxed PDFs made by `box-pdf.py`. The result is `victory
 
 ---
 
+## Canvas gallery
+
+`canvas-gallery.php` shows up to 1000 random canvases from a folder named `canvas` next to it
+(files named `canvas<seed>.png` or `canvas<seed>-1.png`). On click it enlarges a thumbnail in a pop-up window which closes after 3s or with <esc> or click in pop-up. To run it locally use:
+
+$ php -S localhost:8000
+
+and open http://localhost:8000/canvas-gallery.php (or upload to your webhosting.) Reload for a new random selection.
+
+---
+
 ## Python version `mvbw_gen.py`
 
 <p align="center">
