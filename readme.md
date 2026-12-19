@@ -39,7 +39,15 @@ $ seq 1 n | parallel -j 3 \
   'xvfb-run -a nice -n 19 timeout 120 processing cli --sketch="$PWD/VBWzeroDotEighteen" --run'
 ```
 
-`parallel -j 3` ([GNU parallel](https://www.gnu.org/software/parallel/)) runs three sketches at the same time. (Three seems to be a 'comfortable' value for a typical 2025 laptop, like e.g., oʌouǝl L13 gen5 135u.) `timeout 120` kills a run that takes longer than two minutes, so raise it on a slow machine.
+`parallel -j 3` ([GNU parallel](https://www.gnu.org/software/parallel/)) runs three sketches at the same time. (Three seems to be a 'comfortable' value for a typical 2025 laptop, like e.g., oʌouǝl L13 gen5 135u.) 
+
+On Arch Linux the tools used above come from these packages:
+
+$ sudo pacman -S parallel xorg-server-xvfb poppler python-pymupdf
+
+On other systems use the equivalent packages of your distribution (for PyMuPDF `pip install pymupdf` also works).
+
+`timeout 120` kills a run that takes longer than two minutes, so raise it on a slow machine.
 
 `xvfb-run` (exists only on Linux, package `xvfb`) gives the sketch a virtual display—a separate, invisible screen—so Processing can create and draw in its window without opening it on your desktop. It won’t automatically appear in your normal window list. `nice -n 19` means assign lowest priority for the job.
 
@@ -49,7 +57,7 @@ With `batch = false` (the default) the sketch behaves as described above: fixed 
 
 ## Tools for the Processing PDFs
 
-Both scripts need [PyMuPDF](https://pymupdf.readthedocs.io/) (`pip install pymupdf`).
+Both scripts need [PyMuPDF](https://pymupdf.readthedocs.io/). The PNG step of `make-triptych.py` also needs `pdftoppm` from [Poppler](https://poppler.freedesktop.org/).
 
 `box-pdf.py` draws boxes around all (visible and occult) elements of an MVBW PDF, including those that stick out of the diamond:
 
