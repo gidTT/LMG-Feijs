@@ -39,7 +39,7 @@ $ seq 1 n | parallel -j 3 \
   'xvfb-run -a nice -n 19 timeout 120 processing cli --sketch="$PWD/VBWzeroDotEighteen" --run'
 ```
 
-`parallel -j 3` ([GNU parallel](https://www.gnu.org/software/parallel/)) runs three sketches at the same time. (Three seems to be a 'comfortable' value for a typical 2025 laptop, like e.g., oʌouǝl L13 gen5 135u.) 
+`parallel -j 3` ([GNU parallel](https://www.gnu.org/software/parallel/)) runs three sketches at the same time. (Three seems to be a 'comfortable' value for a typical 2025 laptop, like e.g., oʌouǝl L13 gen5 135u, where the Processing batch with "parallel -j 3" produces about 9 canvases per minute.) 
 
 On Arch Linux the tools used above come from these packages:
 
