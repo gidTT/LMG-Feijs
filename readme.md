@@ -7,7 +7,7 @@
 
 Generator for images in the style of <a href="https://fr.wikipedia.org/wiki/Piet_Mondrian">Piet Mondrian</a>'s <a href="https://en.wikipedia.org/wiki/Victory_Boogie_Woogie">*Victory Boogie Woogie*</a>, with optional video recording of the painting process and an in-depth analysis of Mondrian's work (see below).
 
-It is derived from the Processing script by L.M.G. Feijs for the "Elegante Algoritme" competition of SETUP Utrecht. The code was modified from Processing 2 to run in Processing 4, and a few changes were made to get more appealing diamonds (much less big grey and yellow patches).
+It is derived from the Processing script by L.M.G. Feijs for the "Elegante Algoritme" competition of SETUP Utrecht. The code was modified from Processing 2 to run in <a href="https://processing.org/">Processing 4</a>, and a few changes were made to get more appealing diamonds (much less big grey and yellow patches), video recording of the painting process, and provisions for batch were added.
 
 There are two versions of the generator in this repository:
 
